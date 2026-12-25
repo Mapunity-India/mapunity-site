@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Maps &mdash; Mapunity</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMjAuNDIgMTAwIDU5LjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlR3byBNYXBzIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNi45MyAxLjQ0KSBzY2FsZSgwLjU2KSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJkYmQwIiBzdHJva2Utd2lkdGg9IjEuMjUiPjxsaW5lIHgxPSIxNiIgeTE9IjYwIiB4Mj0iMTg4IiB5Mj0iNjAiLz48bGluZSB4MT0iMTYiIHkxPSI4NiIgeDI9IjE4OCIgeTI9Ijg2Ii8+PGxpbmUgeDE9IjE2IiB5MT0iMTEyIiB4Mj0iMTg4IiB5Mj0iMTEyIi8+PGxpbmUgeDE9IjM3IiB5MT0iMzQiIHgyPSIzNyIgeTI9IjE0MCIvPjxsaW5lIHgxPSI1OCIgeTE9IjM0IiB4Mj0iNTgiIHkyPSIxNDAiLz48bGluZSB4MT0iNzkiIHkxPSIzNCIgeDI9Ijc5IiB5Mj0iMTQwIi8+PGxpbmUgeDE9IjEyMyIgeTE9IjM0IiB4Mj0iMTIzIiB5Mj0iMTQwIi8+PGxpbmUgeDE9IjE0NCIgeTE9IjM0IiB4Mj0iMTQ0IiB5Mj0iMTQwIi8+PGxpbmUgeDE9IjE2NSIgeTE9IjM0IiB4Mj0iMTY1IiB5Mj0iMTQwIi8+PC9nPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YmZhZSIgc3Ryb2tlLXdpZHRoPSIxLjc5Ij48cmVjdCB4PSIxNiIgeT0iMzQiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTA2Ii8+PGxpbmUgeDE9IjEwMiIgeTE9IjM0IiB4Mj0iMTAyIiB5Mj0iMTQwIi8+PC9nPjxnIGZpbGw9IiMxZjRlNzkiIGZpbGwtb3BhY2l0eT0iMC4xOCIgc3Ryb2tlPSIjMWY0ZTc5IiBzdHJva2Utd2lkdGg9IjMuOTQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zMSAxMjQgTDMxIDY4IEw1OSA1MiBMODcgNjggTDg3IDEyNCBaIi8+PHBhdGggZD0iTTEyMiAxMjQgTDEyMiAxMDQgTDE0NSA5NiBMMTY4IDEwNCBMMTY4IDEyNCBaIi8+PC9nPjwvZz48L3N2Zz4=">
+<style>
+:root{--ink:#14110e;--muted:#6b635a;--line:#e2dbd0;--card:#fff;
+ --accent:#b05529;--green:#205800;--green-dk:#173f00;
+ --display:'Instrument Serif',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--max:1190px;--pad:24px}
+*{box-sizing:border-box}
+html,body{height:100%;max-width:100%;overflow:hidden}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+.shell{display:flex;flex-direction:column;height:100vh;max-width:var(--max);margin:0 auto;padding:0 var(--pad);overflow:hidden}
+
+/* header, as on the other tools */
+.hero{flex:none;background:var(--card);padding:14px 0 0;min-width:0}
+.hero__row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hero__text{min-width:0}
+.hero__crumb{font-family:var(--mono);font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--green)}
+.hero__title{font-family:var(--display);font-size:38px;line-height:1;margin:5px 0 4px;letter-spacing:-.5px}
+.hero__sub{margin:0;font-size:16px;color:var(--muted);line-height:1.55;max-width:62ch;padding-bottom:13px}
+.hero__home{display:block;line-height:0;flex:none;padding-bottom:11px;position:relative;top:-9px}
+.hero__mark{width:90.72px;height:auto;display:block}
+.hero__rules{display:grid;gap:2px;margin:0 calc(-1 * var(--pad))}
+.hero__rules i{display:block;height:2px}
+.hero__rules i:first-child{background:var(--green)}
+.hero__rules i:last-child{background:#60a000}
+
+/* two panes */
+.app{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0;min-width:0;overflow:hidden;padding:12px 0 0}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane + .pane{padding-left:8px;border-left:1px solid var(--line)}
+.pane:first-child{padding-right:8px}
+.pane__bar{flex:none;display:flex;align-items:center;gap:8px;padding:0 0 8px}
+.pane__name{font-family:var(--display);font-size:19px;color:var(--ink);padding:2px 0;min-width:0;flex:none}
+.pane__scale{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;
+ color:var(--muted);white-space:nowrap;flex:none;overflow:hidden;text-overflow:ellipsis}
+.pane__map{position:relative;flex:1;min-height:0;background:#e8e4dc}
+.pane__map .leaflet-container{background:#e8e4dc}
+
+/* one zoom for both maps */
+.zoomctl{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:600;display:flex;align-items:center;
+ gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 2px 10px rgba(20,17,14,.12)}
+.zoomctl > button{width:30px;height:30px;flex:none;border:0;border-radius:50%;background:transparent;font-size:17px;line-height:1;
+ color:var(--ink);cursor:pointer;font-family:var(--body)}
+.zoomctl > button:hover{background:#f4f1ea}
+.zoomctl span{font-family:var(--mono);font-size:10.5px;color:var(--muted);min-width:34px;text-align:center;letter-spacing:.5px}
+.zoomctl__tag{font-family:var(--mono);font-size:8.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);
+ padding:0 6px 0 8px;border-left:1px solid var(--line);margin-left:2px}
+.zoomtgt{display:flex;gap:2px;padding-left:6px;border-left:1px solid var(--line);margin-left:4px;flex:none}
+.zt{border:1px solid transparent;background:transparent;border-radius:999px;padding:5px 9px;cursor:pointer;flex:none;white-space:nowrap;
+ font-family:var(--mono);font-size:9px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.zt:hover{background:#f4f1ea}
+.zt.on{background:var(--green);border-color:var(--green);color:#fff}
+
+/* base map switch, shared */
+.basemap{position:absolute;right:27px;top:60px;z-index:600;background:#fff;border:1px solid var(--line);
+ border-radius:10px;padding:7px 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.basemap select{font-family:var(--mono);font-size:10px;border:0;background:transparent;color:var(--ink);margin-left:5px;cursor:pointer}
+
+.mapwarn{position:absolute;left:22px;right:22px;bottom:14px;z-index:600;background:#fff;border:1px solid var(--line);
+ border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);display:none}
+.mapwarn.on{display:block}
+
+.footbar{flex:none;background:var(--card);padding:16px 0 10px}
+.footbar span{display:grid;gap:2px;margin:0 calc(-1 * var(--pad))}
+.footbar i{display:block;height:2px}
+.footbar i:first-child{background:var(--green)}
+.footbar i:last-child{background:#60a000}
+
+@media (max-width:1000px){ .pane__scale{display:none} }
+@media (max-width:820px){
+ html,body{overflow:auto}
+ .shell{height:auto;min-height:100vh;overflow:visible}
+ .app{grid-template-columns:1fr;grid-template-rows:auto auto;overflow:visible}
+ .pane + .pane{padding-left:0;border-left:0;padding-top:12px}
+ .pane:first-child{padding-right:0}
+ .pane__map{min-height:52vh}
+ .zoomctl{top:auto;bottom:auto;position:static;transform:none;margin:12px auto 0;justify-self:center}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero__row">
+      <div class="hero__text">
+        <div class="hero__crumb">Mapunity</div>
+        <h1 class="hero__title">Two Maps</h1>
+        <p class="hero__sub">Two places, one scale. See how big each really is.</p>
+      </div>
+      <a class="hero__home" href="twomaps.html" aria-label="Two Maps, home">
+        <svg class="hero__mark" viewBox="0 20.42 100 59.16" role="img" aria-label="Two Maps"><g transform="translate(-6.93 1.44) scale(0.56)"><g fill="none" stroke="#e2dbd0" stroke-width="1.25"><line x1="16" y1="60" x2="188" y2="60"/><line x1="16" y1="86" x2="188" y2="86"/><line x1="16" y1="112" x2="188" y2="112"/><line x1="37" y1="34" x2="37" y2="140"/><line x1="58" y1="34" x2="58" y2="140"/><line x1="79" y1="34" x2="79" y2="140"/><line x1="123" y1="34" x2="123" y2="140"/><line x1="144" y1="34" x2="144" y2="140"/><line x1="165" y1="34" x2="165" y2="140"/></g><g fill="none" stroke="#c9bfae" stroke-width="1.79"><rect x="16" y="34" width="172" height="106"/><line x1="102" y1="34" x2="102" y2="140"/></g><g fill="#1f4e79" fill-opacity="0.18" stroke="#1f4e79" stroke-width="3.94" stroke-linejoin="round"><path d="M31 124 L31 68 L59 52 L87 68 L87 124 Z"/><path d="M122 124 L122 104 L145 96 L168 104 L168 124 Z"/></g></g></svg>
+      </a>
+    </div>
+    <span class="hero__rules" aria-hidden="true"><i></i><i></i></span>
+  </header>
+
+  <div class="app">
+    <div class="pane">
+      <div class="pane__bar">
+        <span class="pane__name">Left</span>
+        <span class="pane__scale" id="scaleA"></span>
+      </div>
+      <div class="pane__map" id="mapA"></div>
+    </div>
+
+    <div class="pane">
+      <div class="pane__bar">
+        <span class="pane__name">Right</span>
+        <span class="pane__scale" id="scaleB"></span>
+      </div>
+      <div class="pane__map" id="mapB"></div>
+    </div>
+
+    <div class="zoomctl" role="group" aria-label="Zoom">
+      <button id="zoomOut" title="Zoom out">&minus;</button>
+      <span id="zoomVal">11</span>
+      <button id="zoomIn" title="Zoom in">+</button>
+      <span class="zoomctl__tag">zoom</span>
+      <div class="zoomtgt" role="radiogroup" aria-label="Which map the zoom drives">
+        <button class="zt" data-tgt="left" role="radio" aria-checked="false">Left</button>
+        <button class="zt on" data-tgt="both" role="radio" aria-checked="true">Both</button>
+        <button class="zt" data-tgt="right" role="radio" aria-checked="false">Right</button>
+      </div>
+    </div>
+
+    <div class="basemap">Base
+      <select id="base">
+        <option value="street" selected>Street</option>
+        <option value="sat">Satellite</option>
+        <option value="osm">OpenStreetMap</option>
+      </select>
+    </div>
+
+    <div class="mapwarn" id="mapwarn">The base maps could not be loaded here, so both panes are blank.
+      The two maps still pan and zoom together as one.</div>
+  </div>
+
+  <footer class="footbar"><span aria-hidden="true"><i></i><i></i></span></footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var A = null, B = null, zoom = 11, target = 'both';
+  var START_A = [12.9716, 77.5946];   // Bengaluru
+  var START_B = [17.3850, 78.4867];   // Hyderabad
+
+  var MINZ = 3, MAXZ = 19;
+
+  function warn(on){ document.getElementById('mapwarn').classList.toggle('on', !!on); }
+
+  function init(){
+    if (typeof L === 'undefined'){ warn(true); return; }
+
+    A = L.map('mapA', { zoomControl:false, attributionControl:true, zoomSnap:0.1 }).setView(START_A, zoom);
+    B = L.map('mapB', { zoomControl:false, attributionControl:true, zoomSnap:0.1 }).setView(START_B, zoom);
+
+
+    var tiles = {
+      street: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      sat:    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      osm:    'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+    };
+    var attrib = {
+      street: 'Tiles &copy; Esri',
+      sat: 'Tiles &copy; Esri, Maxar',
+      osm: '&copy; OpenStreetMap contributors'
+    };
+    var layerA = L.tileLayer(tiles.street, { maxZoom:MAXZ, attribution:attrib.street }).addTo(A);
+    var layerB = L.tileLayer(tiles.street, { maxZoom:MAXZ, attribution:attrib.street }).addTo(B);
+
+    document.getElementById('base').addEventListener('change', function(){
+      var k = this.value;
+      A.removeLayer(layerA); B.removeLayer(layerB);
+      layerA = L.tileLayer(tiles[k], { maxZoom:MAXZ, attribution:attrib[k] }).addTo(A);
+      layerB = L.tileLayer(tiles[k], { maxZoom:MAXZ, attribution:attrib[k] }).addTo(B);
+    });
+
+    // one zoom, two centres: a zoom on either map is copied to the other, and the
+    // centres are never touched, so each pane can be panned where you want it
+    function syncFrom(from, to){
+      var z = from.getZoom();
+      zoom = z;
+      if (target === 'both' && to.getZoom() !== z){ to.setZoom(z, { animate:false }); }
+      updateScales();
+    }
+    A.on('zoomend', function(){ syncFrom(A, B); });
+    B.on('zoomend', function(){ syncFrom(B, A); });
+    A.on('moveend', updateScales);
+    B.on('moveend', updateScales);
+
+    L.control.scale({ imperial:false, position:'bottomleft' }).addTo(A);
+    L.control.scale({ imperial:false, position:'bottomleft' }).addTo(B);
+
+    updateScales();
+  }
+
+  function zoomTo(z){
+    z = Math.max(MINZ, Math.min(MAXZ, z));
+    zoom = z;
+    if (!A){ document.getElementById('zoomVal').textContent = fmtZoom(z); return; }
+    if (target !== 'right' && A.getZoom() !== z) A.setZoom(z, { animate:true });
+    if (target !== 'left'  && B.getZoom() !== z) B.setZoom(z, { animate:true });
+    updateScales();
+  }
+  function level(){
+    if (!A) return zoom;
+    if (target === 'right') return B.getZoom();
+    return A.getZoom();
+  }
+
+  function widthKm(map){
+    var b = map.getBounds();
+    var c = map.getCenter();
+    var west = L.latLng(c.lat, b.getWest()), east = L.latLng(c.lat, b.getEast());
+    return map.distance(west, east) / 1000;
+  }
+  function updateScales(){
+    if (!A) return;
+    document.getElementById('zoomVal').textContent = fmtZoom(level());
+    document.getElementById('scaleA').textContent = 'z' + fmtZoom(A.getZoom()) + ' \u00b7 ' + fmt(widthKm(A)) + ' across';
+    document.getElementById('scaleB').textContent = 'z' + fmtZoom(B.getZoom()) + ' \u00b7 ' + fmt(widthKm(B)) + ' across';
+  }
+  function fmtZoom(z){ return (Math.round(z * 10) / 10).toString(); }
+  function fmt(km){ return km >= 100 ? Math.round(km) + ' km' : km.toFixed(km >= 10 ? 0 : 1) + ' km'; }
+
+
+  document.getElementById('zoomIn').addEventListener('click', function(){ zoomTo(Math.floor(level() + 0.001) + 1); });
+  document.getElementById('zoomOut').addEventListener('click', function(){ zoomTo(Math.ceil(level() - 0.001) - 1); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.zt'), function(b){
+    b.addEventListener('click', function(){
+      target = this.getAttribute('data-tgt');
+      Array.prototype.forEach.call(document.querySelectorAll('.zt'), function(x){
+        var on = (x === b);
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      updateScales();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === '+' || e.key === '='){ zoomTo(level() + 1); }
+    if (e.key === '-' || e.key === '_'){ zoomTo(level() - 1); }
+  });
+
+  init();
+
+  window.TwoMaps = { maps:function(){ return { A:A, B:B }; }, zoomTo:zoomTo, target:function(){ return target; } };
+})();
+</script>
+</body>
+</html>
