@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw &mdash; Mapunity</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRyYXciPgogIDxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjIiIGZpbGw9IiMyMDU4MDAiLz4KICA8cGF0aCBkPSJNMjcgNzEgTDQ5IDI1IEw3NSA1OCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIKICAgICAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjcxIiByPSI5IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iNDkiIGN5PSIyNSIgcj0iOSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9Ijc1IiBjeT0iNTgiIHI9IjkiIGZpbGw9IiNmZmZmZmYiLz4KPC9zdmc+Cg==">
+<style>
+:root{--ink:#14110e;--muted:#6b635a;--line:#e2dbd0;--warm:#faf7f2;--card:#fff;
+ --accent:#b05529;--accent-dk:#8d3f1c;--green:#205800;--green-dk:#173f00;
+ --display:'Instrument Serif',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+ --max:1190px;--pad:24px}
+*{box-sizing:border-box}
+html,body{height:100%;max-width:100%;overflow:hidden}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+.shell{display:flex;flex-direction:column;height:100vh;max-width:var(--max);margin:0 auto;padding:0 var(--pad);overflow:hidden}
+.hero{flex:none;background:var(--card);padding:14px 0 0;min-width:0}
+.hero__row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hero__text{min-width:0}
+.hero__home{display:block;line-height:0;flex:none;padding-bottom:11px;position:relative;top:-5px}
+.hero__mark{width:68px;height:68px;display:block}
+.hero__crumb{font-family:var(--mono);font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--green)}
+.hero__title{font-family:var(--display);font-size:38px;line-height:1;margin:5px 0 4px;letter-spacing:-.5px}
+.hero__sub{margin:0;font-size:16px;color:var(--muted);line-height:1.55;max-width:62ch;padding-bottom:13px}
+.hero__rules{display:grid;gap:2px;margin:0 calc(-1 * var(--pad))}
+.hero__rules i{display:block;height:2px}
+.hero__rules i:first-child{background:var(--green)}
+.hero__rules i:last-child{background:#60a000}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);flex:1;min-height:0;min-width:0;overflow:hidden;padding:12px 0 0}
+.side{display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff;min-height:0;min-width:0}
+.head{padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.crumb{font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-size:32px;line-height:1;margin:6px 0 6px;letter-spacing:-.4px}
+.head p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.tools{display:flex;flex-direction:column;gap:8px;padding:0 16px 12px 0;border-bottom:1px solid var(--line)}
+.toolrow{display:flex;align-items:center;gap:6px;min-width:0}
+.toolrow__label{flex:none;font-family:var(--mono);font-size:9px;letter-spacing:1.2px;
+ text-transform:uppercase;color:var(--muted)}
+.tool.tile{flex:none;display:grid;place-items:center;width:46px;height:44px;border-radius:10px;
+ background:var(--green);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:1.1px;
+ text-transform:uppercase}
+.toolrow__label.or{margin-left:2px}
+.toolrow .tool.icon{flex:none;width:46px;height:44px;padding:4px 2px;justify-content:center;
+ flex-direction:column;gap:2px;font-size:9.5px;line-height:1}
+.toolrow .tool.icon svg{width:15px;height:15px}
+.toolrow .tool.grow{flex:1 1 auto;min-width:0;height:44px;justify-content:center;padding:0 8px;gap:6px;
+ font-size:12px;background:#e8f2d9;border-color:#cfe0b5;color:#1b3d00;font-weight:600}
+.toolrow .tool.grow:hover{background:#dfecc9;border-color:#bcd39c}
+.tool{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;
+ background:#fff;font-family:inherit;font-size:13px;color:inherit;cursor:pointer;text-align:left}
+.tool:hover{border-color:#cfc4b4}
+.tool.on{background:var(--green);border-color:var(--green);color:#fff}
+.tool svg{width:15px;height:15px;flex:none}
+
+.listwrap{flex:1;overflow:auto;min-height:0}
+.guide{margin:0;padding:5px 16px 16px 0;font-size:16px;line-height:1.55;color:var(--muted)}
+ul.feat{list-style:none;margin:0;padding:0 10px 10px 0}
+ul.feat li{display:flex;align-items:center;gap:9px;padding:8px 6px;border-top:1px solid #f0ebe2}
+ul.feat li:first-child{border-top:0}
+.dot{width:16px;height:16px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:9px}
+.dot.ln,.dot.pg{border-radius:3px}
+.dot.ln::before{content:'';display:block;width:9px;height:2px;background:#fff;border-radius:1px}
+.dot.pg::before{content:'';display:block;width:8px;height:6px;background:#fff;border-radius:1px}
+.ftext{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fname{flex:1;min-width:0;font-size:13px;border:0;background:transparent;padding:2px 0;color:inherit;font-family:inherit;width:100%}
+.fnote{width:100%;border:0;background:transparent;font-family:inherit;font-size:11.5px;color:var(--muted);
+ padding:1px 0 2px;min-width:0}
+.fnote::placeholder{color:#b9ae9e}
+.fnote:focus{outline:0;color:var(--ink);background:#fff8f2;border-radius:4px;padding-left:4px}
+.fname:focus{outline:0;background:#fff8f2;border-radius:4px;padding-left:4px}
+.fdel{border:0;background:transparent;color:#b9ae9e;cursor:pointer;font-size:15px;line-height:1;padding:2px 4px}
+.fdel:hover{color:var(--accent)}
+.empty{padding:6px 16px 14px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.foot{border-top:1px solid var(--line);padding:12px 16px 0 0;display:flex;flex-direction:column;gap:8px}
+.footrow{display:flex;gap:7px}
+.notearea{display:flex;gap:8px;align-items:flex-start}
+.notearea .filenote{flex:1;min-width:0;margin:0}
+/* Done and Reset stack in the same column, so they share one box */
+#clear-soft,.notearea .btn.done{width:50px;height:39px;padding:0;
+ display:inline-flex;align-items:center;justify-content:center}
+/* the box sits under its heading, so Done is dropped by the same amount to line
+   up with the top of the textarea rather than the top of the label */
+.notearea .btn.done{margin-top:15px}
+.footrow .btn{padding:11px 10px;font-size:12.5px;white-space:nowrap}
+.footrow .btn.small{padding:11px 9px;font-size:11.5px;font-weight:500}
+.footrow #export{flex:1 1 auto;min-width:0}
+.btn{border:0;border-radius:10px;padding:12px 14px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-dk)}
+.btn.ghost{background:#fff;border:1px solid #000;color:#14110e;font-weight:500}
+.btn.ghost.armed{background:#fdf0ea;border-color:var(--accent);color:var(--accent-dk)}
+.btn:disabled{opacity:.45;cursor:default}
+.filenote{display:block;margin:0 0 2px}
+.filenote[hidden]{display:none}
+.filenote span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:1.3px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:5px}
+.filenote textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-family:inherit;
+ font-size:12.5px;color:var(--ink);resize:vertical;min-height:88px;line-height:1.45}
+.filenote textarea:focus{outline:0;border-color:var(--green)}
+.hint{font-family:var(--mono);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;
+ color:var(--muted);line-height:1.5;padding:0 16px 9px 0;min-height:0}
+.mapwrap{position:relative;min-width:0;overflow:hidden}
+#map{position:absolute;inset:0;background:#e8e4dc}
+.mapwarn{position:absolute;left:14px;right:14px;bottom:14px;z-index:500;background:#fff;border:1px solid var(--line);
+ border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);display:none}
+.mapwarn.on{display:block}
+.basemap{position:absolute;top:12px;right:12px;z-index:500;background:#fff;border:1px solid var(--line);
+ border-radius:10px;padding:8px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.basemap select{font-family:var(--mono);font-size:10.5px;border:0;background:transparent;color:var(--ink);margin-left:6px;cursor:pointer}
+.measure{position:absolute;left:12px;bottom:12px;z-index:500;background:rgba(255,255,255,.95);border:1px solid var(--line);
+ border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:none}
+.finishbtn{position:absolute;left:12px;top:78px;z-index:600;display:inline-flex;align-items:center;gap:7px;
+ background:var(--green);color:#fff;border:0;border-radius:999px;padding:8px 14px 8px 11px;cursor:pointer;
+ font-family:var(--body);font-size:13px;font-weight:600;box-shadow:0 2px 10px rgba(20,17,14,.18)}
+.finishbtn svg{width:15px;height:15px}
+.finishbtn:hover{background:var(--green-dk)}
+.finishbtn[hidden]{display:none}
+.btn[hidden]{display:none}
+.guide[hidden]{display:none}
+.feat li.noterow{cursor:pointer}
+.dot.nt{background:var(--accent);border-radius:3px}
+.dot.nt::before{content:'';display:block;width:8px;height:1.5px;background:#fff;border-radius:1px;
+ box-shadow:0 3px 0 #fff,0 -3px 0 #fff}
+.ntext{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.measure.on{display:block}
+.maplabel{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 6px rgba(20,17,14,.14);
+ padding:3px 7px;font-family:var(--body);font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.maplabel::before{display:none}
+.footbar{flex:none;background:var(--card);padding:16px 0 10px}
+.footbar span{display:grid;gap:2px;margin:0 calc(-1 * var(--pad))}
+.footbar i{display:block;height:2px}
+.footbar i:first-child{background:var(--green)}
+.footbar i:last-child{background:#60a000}
+@media (max-width:820px){
+ html,body{overflow:auto}
+ .shell{height:auto;min-height:100vh;overflow:visible}
+ .app{grid-template-columns:1fr;grid-template-rows:60vh auto;overflow:visible}
+ .side{order:2;border-right:0;border-top:1px solid var(--line);min-height:60vh}
+ .mapwrap{order:1}
+ .listwrap{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero__row">
+      <div>
+        <div class="hero__crumb">Mapunity</div>
+        <h1 class="hero__title">Draw</h1>
+        <p class="hero__sub">Put points, lines and areas on a map, then take them away as a KML file.</p>
+      </div>
+      <a class="hero__home" href="draw.html" aria-label="Draw, home"><svg class="hero__mark" viewBox="0 0 100 100" role="img" aria-label="Draw"><rect width="100" height="100" rx="22" fill="#205800"/><path d="M27 71 L49 25 L75 58 Z" fill="none" stroke="#ffffff" stroke-width="8"stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="71" r="9" fill="#ffffff"/><circle cx="49" cy="25" r="9" fill="#ffffff"/><circle cx="75" cy="58" r="9" fill="#ffffff"/></svg></a>
+    </div>
+    <span class="hero__rules" aria-hidden="true"><i></i><i></i></span>
+  </header>
+
+  <div class="app">
+  <aside class="side">
+    <div class="hint" id="hint">Start fresh or upload KML to edit</div>
+
+    <div class="tools">
+      <div class="toolrow">
+        <span class="tool tile" aria-hidden="true">New</span>
+        <button class="tool icon" id="t-point" title="Point" aria-label="Point">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9.5" stroke-opacity=".35"/></svg><span>Point</span></button>
+        <button class="tool icon" id="t-line" title="Line" aria-label="Line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18L10 9l4 4 6-7"/><circle cx="4" cy="18" r="1.8" fill="currentColor"/><circle cx="20" cy="6" r="1.8" fill="currentColor"/></svg><span>Line</span></button>
+        <button class="tool icon" id="t-poly" title="Area" aria-label="Area">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 6-3 10H7L4 9z"/></svg><span>Area</span></button>
+        <span class="toolrow__label or">or</span>
+        <button class="tool grow" id="t-open" title="Upload a KML file" aria-label="Upload a KML file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4.5"/><path d="M8 8.5l4-4 4 4"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+          KML</button>
+      </div>
+    </div>
+
+    <div class="listwrap">
+      <p class="guide">Pick a shape, then click the map. A line or an area takes a click per corner,
+      then Finish. Name and label what you draw, and add a note for the whole file at the foot of this
+      panel. Download it as KML. You can also upload a file you already have and edit it.</p>
+      <ul class="feat" id="featlist"></ul>
+    </div>
+
+    <div class="foot">
+      <div class="notearea">
+        <label class="filenote" id="fileNoteWrap" hidden>
+          <span>Note for this file</span>
+          <textarea id="fileNote" rows="4" placeholder="What this drawing is for, who made it, when"></textarea>
+        </label>
+        <button class="btn ghost small" id="noteBtn" type="button">Add a note</button>
+      </div>
+      <div class="footrow">
+        <button class="btn primary" id="export" disabled>Download KML</button>
+        <button class="btn ghost small" id="clear-soft" disabled hidden>Reset</button>
+      </div>
+    </div>
+  </aside>
+
+  <input type="file" id="kmlFile" accept=".kml,.xml,application/vnd.google-earth.kml+xml" hidden>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="basemap">Base
+      <select id="base">
+        <option value="street" selected>Street</option>
+        <option value="sat">Satellite</option>
+        <option value="osm">OpenStreetMap</option>
+      </select>
+    </div>
+    <button class="finishbtn" id="t-finish" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      Finish
+    </button>
+    <div class="measure" id="measure"></div>
+    <div class="mapwarn" id="mapwarn">The base map could not be loaded here, so you are drawing on a blank canvas.
+      Your points, lines and areas still work, and the KML still comes out right.</div>
+  </div>
+  </div>
+
+  <footer class="footbar"><span aria-hidden="true"><i></i><i></i></span></footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var STORE = 'mapunity.draw.v1';
+  var COL = { point:'#b05529', line:'#2f6fb0', polygon:'#2f7d32' };
+
+  var map = null, layers = {}, draft = null, draftMarks = [], draftPts = [], tool = null;
+  var features = [];
+  var seq = 0;
+
+  function initMap(){
+    if (typeof L === 'undefined'){ warn(true); return; }
+    map = L.map('map', { zoomControl:true }).setView([12.97, 77.59], 11);
+    var tiles = {
+      street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom:19, attribution:'Tiles &copy; Esri' }),
+      sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom:19, attribution:'Tiles &copy; Esri, Maxar' }),
+      osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        { maxZoom:19, attribution:'&copy; OpenStreetMap contributors' })
+    };
+    var current = tiles.street.addTo(map);
+    var errs = 0;
+    current.on('tileerror', function(){ if (++errs === 4){ warn(true); } });
+    document.getElementById('base').addEventListener('change', function(){
+      map.removeLayer(current);
+      current = tiles[this.value].addTo(map);
+      errs = 0; warn(false);
+    });
+    map.on('click', onMapClick);
+    map.on('dblclick', function(e){ if (tool && tool !== 'point'){ L.DomEvent.stop(e); finish(); } });
+    map.on('mousemove', onMove);
+  }
+  function warn(on){ document.getElementById('mapwarn').classList.toggle('on', !!on); }
+
+  function setTool(t){
+    tool = t;
+    document.getElementById('t-point').classList.toggle('on', t === 'point');
+    document.getElementById('t-line').classList.toggle('on', t === 'line');
+    document.getElementById('t-poly').classList.toggle('on', t === 'polygon');
+    cancelDraft();
+    document.getElementById('hint').textContent =
+      t === 'point' ? 'Click the map to drop a point' :
+      t === 'line'  ? 'Click each corner, then Finish' :
+      t === 'polygon' ? 'Click each corner, then Finish to close it' :
+      'Start fresh or upload KML to edit';
+    if (map){ map.getContainer().style.cursor = t ? 'crosshair' : ''; }
+  }
+
+  function onMapClick(e){
+    if (!tool || !map) return;
+    if (tool === 'point'){ addFeature('point', [[e.latlng.lat, e.latlng.lng]]); return; }
+    draftPts.push([e.latlng.lat, e.latlng.lng]);
+    redrawDraft();
+    document.getElementById('t-finish').hidden = draftPts.length < 1;
+    showMeasure();
+  }
+
+  function redrawDraft(){
+    if (draft){ map.removeLayer(draft); draft = null; }
+    draftMarks.forEach(function(m){ map.removeLayer(m); });
+    draftMarks = [];
+    if (!draftPts.length) return;
+    var lls = draftPts.map(function(p){ return [p[0], p[1]]; });
+    if (tool === 'line'){
+      draft = L.polyline(lls, { color:COL.line, weight:3, dashArray:'6 5' }).addTo(map);
+    } else {
+      draft = L.polygon(lls, { color:COL.polygon, weight:2.5, dashArray:'6 5', fillOpacity:.12 }).addTo(map);
+    }
+    draftPts.forEach(function(p, i){
+      draftMarks.push(L.circleMarker([p[0], p[1]], { radius:4, color:'#fff', weight:2,
+        fillColor: tool === 'line' ? COL.line : COL.polygon, fillOpacity:1 }).addTo(map));
+    });
+  }
+
+  function finish(){
+    if (!tool || tool === 'point'){ return; }
+    if (draftPts.length < 2){ return; }
+    if (tool === 'polygon' && draftPts.length < 3){ return; }
+    addFeature(tool, draftPts.slice());
+    cancelDraft();
+  }
+
+  function cancelDraft(){
+    if (draft && map){ map.removeLayer(draft); }
+    draft = null;
+    if (map){ draftMarks.forEach(function(m){ map.removeLayer(m); }); }
+    draftMarks = [];
+    draftPts = [];
+    var b = document.getElementById('t-finish'); if (b) b.hidden = true;
+    document.getElementById('measure').classList.remove('on');
+  }
+
+  function showMeasure(){
+    var m = document.getElementById('measure');
+    var n = draftPts.length;
+    if (!n || !map){ m.classList.remove('on'); return; }
+    var d = 0;
+    for (var i = 1; i < n; i++){ d += map.distance(draftPts[i-1], draftPts[i]); }
+    if (tool === 'polygon' && n > 2){ d += map.distance(draftPts[n-1], draftPts[0]); }
+    m.classList.add('on');
+    m.textContent = n + (n === 1 ? ' point' : ' points') + (d ? '  ·  ' + fmtLen(d) : '');
+  }
+  function onMove(){ if (draftPts.length) showMeasure(); }
+  function fmtLen(m){ return m >= 1000 ? (m/1000).toFixed(m >= 10000 ? 0 : 1) + ' km' : Math.round(m) + ' m'; }
+
+  var LABEL_MAX = 20;
+  function addFeature(type, coords, name, label){
+    seq++;
+    var f = { id:'f' + Date.now() + '_' + seq, type:type, name:name || defaultName(type, seq),
+              coords:coords, label:String(label || '').slice(0, LABEL_MAX) };
+    features.push(f);
+    if (map){ drawFeature(f); }
+    renderList(); save();
+    return f;
+  }
+
+  function defaultName(type, n){
+    return (type === 'point' ? 'Point ' : type === 'line' ? 'Line ' : 'Area ') + n;
+  }
+
+  function drawFeature(f){
+    var lls = f.coords.map(function(p){ return [p[0], p[1]]; });
+    var lyr;
+    if (f.type === 'point'){
+      lyr = L.circleMarker(lls[0], { radius:7, color:'#fff', weight:2, fillColor:COL.point, fillOpacity:1 });
+    } else if (f.type === 'line'){
+      lyr = L.polyline(lls, { color:COL.line, weight:3.5 });
+    } else {
+      lyr = L.polygon(lls, { color:COL.polygon, weight:2.5, fillColor:COL.polygon, fillOpacity:.18 });
+    }
+    lyr.bindTooltip(f.label || f.name, { permanent: !!f.label, direction:'top', offset:[0, -8],
+      className: f.label ? 'maplabel' : '' });
+    lyr.addTo(map);
+    layers[f.id] = lyr;
+  }
+
+  function showLabel(f){
+    var l = layers[f.id];
+    if (!l) return;
+    if (f.label){
+      l.unbindTooltip();
+      l.bindTooltip(f.label, { permanent:true, direction:'top', offset:[0, -8], className:'maplabel' });
+    } else {
+      l.unbindTooltip();
+      l.bindTooltip(f.name, { direction:'top', offset:[0, -6] });
+    }
+  }
+
+  function removeFeature(id){
+    if (layers[id] && map){ map.removeLayer(layers[id]); }
+    delete layers[id];
+    features = features.filter(function(f){ return f.id !== id; });
+    renderList(); save();
+  }
+
+  function renderList(){
+    var ul = document.getElementById('featlist');
+    ul.innerHTML = '';
+    features.forEach(function(f){
+      var li = document.createElement('li');
+      var d = document.createElement('span');
+      d.className = 'dot' + (f.type === 'line' ? ' ln' : f.type === 'polygon' ? ' pg' : '');
+      d.style.background = COL[f.type];
+      if (f.type === 'point'){ d.textContent = '\u2022'; }
+      var inp = document.createElement('input');
+      inp.className = 'fname'; inp.value = f.name; inp.setAttribute('aria-label', 'Name of this drawing');
+      inp.addEventListener('change', function(){
+        f.name = this.value.trim() || defaultName(f.type, 1);
+        this.value = f.name;
+        var l = layers[f.id]; if (l) l.setTooltipContent(f.name);
+        save();
+      });
+      var del = document.createElement('button');
+      del.className = 'fdel'; del.textContent = '\u00D7'; del.title = 'Delete this';
+      del.addEventListener('click', function(){ removeFeature(f.id); });
+
+      var note = document.createElement('input');
+      note.className = 'fnote';
+      note.value = f.label || '';
+      note.maxLength = LABEL_MAX;
+      note.placeholder = 'Add a label';
+      note.setAttribute('aria-label', 'Label for ' + f.name + ', up to ' + LABEL_MAX + ' characters');
+      note.addEventListener('input', function(){
+        f.label = this.value.slice(0, LABEL_MAX);
+        showLabel(f);
+        save();
+      });
+
+      var text = document.createElement('span');
+      text.className = 'ftext';
+      text.appendChild(inp);
+      text.appendChild(note);
+
+      li.appendChild(d); li.appendChild(text); li.appendChild(del);
+      ul.appendChild(li);
+    });
+    /* the note belongs to the file, so once it is done it is listed with
+       everything else rather than sitting only in the box below */
+    if (!noteOpen && noteValue().length > 0){
+      var nli = document.createElement('li');
+      nli.className = 'noterow';
+      nli.title = 'Edit the note for this file';
+      var nd = document.createElement('span'); nd.className = 'dot nt';
+      var nt = document.createElement('span'); nt.className = 'ftext';
+      var nn = document.createElement('span'); nn.className = 'fname'; nn.textContent = 'Note for this file';
+      var nx = document.createElement('span'); nx.className = 'fnote ntext'; nx.textContent = noteValue();
+      nt.appendChild(nn); nt.appendChild(nx);
+      var ndel = document.createElement('button');
+      ndel.className = 'fdel'; ndel.textContent = '\u00D7'; ndel.title = 'Remove the note';
+      ndel.addEventListener('click', function(e){ e.stopPropagation(); setNote(''); });
+      nli.appendChild(nd); nli.appendChild(nt); nli.appendChild(ndel);
+      nli.addEventListener('click', function(){ openNote(); });
+      ul.insertBefore(nli, ul.firstChild);
+    }
+    syncChrome();
+  }
+
+  function syncChrome(){
+    var n = features.length;
+    var hasContent = n > 0 || noteValue().length > 0;
+    document.getElementById('export').disabled = !n;
+    /* Reset has nothing to do until something has been drawn, opened or written,
+       so it stays out of the way rather than sitting there greyed out */
+    var reset = document.getElementById('clear-soft');
+    reset.disabled = !hasContent;
+    reset.hidden = !hasContent;
+    if (!hasContent){ disarmReset(); }
+    /* once there is something in the list the instructions are in the way: they
+       describe a state the page is no longer in, and the list needs the room */
+    var guide = document.querySelector('.guide');
+    if (guide){ guide.hidden = hasContent; }
+    /* a note is about the drawing, so there is no note to add before there is one */
+    var nb = document.getElementById('noteBtn');
+    if (nb){ nb.hidden = !(n > 0 || noteOpen || noteValue().length > 0); }
+  }
+
+
+  /* ---------- opening a file that already exists ---------- */
+  function tagText(el, name){
+    var found = el.getElementsByTagNameNS('*', name);
+    return found.length ? found[0].textContent.trim() : '';
+  }
+  function toCoords(text){
+    // KML writes lon,lat,alt and separates tuples with whitespace
+    return text.split(/\s+/).filter(Boolean).map(function(tuple){
+      var p = tuple.split(',');
+      return [parseFloat(p[1]), parseFloat(p[0])];   // to lat,lng for Leaflet
+    }).filter(function(c){ return isFinite(c[0]) && isFinite(c[1]); });
+  }
+  function parseFileNote(text){
+    var doc = new DOMParser().parseFromString(text, 'application/xml');
+    var d = doc.getElementsByTagNameNS('*', 'Document')[0];
+    return d ? tagText(d, 'description') : '';
+  }
+  function parseKML(text){
+    var doc = new DOMParser().parseFromString(text, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) { throw new Error('That file is not valid XML.'); }
+    var out = [];
+    var placemarks = doc.getElementsByTagNameNS('*', 'Placemark');
+    for (var i = 0; i < placemarks.length; i++){
+      var pm = placemarks[i];
+      var name = tagText(pm, 'name') || ('Item ' + (i + 1));
+      var label = tagText(pm, 'description').slice(0, LABEL_MAX);
+
+      var point = pm.getElementsByTagNameNS('*', 'Point')[0];
+      var line  = pm.getElementsByTagNameNS('*', 'LineString')[0];
+      var poly  = pm.getElementsByTagNameNS('*', 'Polygon')[0];
+
+      if (point){
+        var c = toCoords(tagText(point, 'coordinates'));
+        if (c.length) out.push({ type:'point', name:name, label:label, coords:[c[0]] });
+      } else if (line){
+        var l = toCoords(tagText(line, 'coordinates'));
+        if (l.length > 1) out.push({ type:'line', name:name, label:label, coords:l });
+      } else if (poly){
+        var ring = poly.getElementsByTagNameNS('*', 'LinearRing')[0];
+        var r = ring ? toCoords(tagText(ring, 'coordinates')) : [];
+        if (r.length > 3){
+          // KML closes a ring on itself; the drawing does not need the repeat
+          var a = r[0], b = r[r.length - 1];
+          if (a[0] === b[0] && a[1] === b[1]) r.pop();
+          if (r.length > 2) out.push({ type:'polygon', name:name, label:label, coords:r });
+        }
+      }
+    }
+    return out;
+  }
+
+  function openKML(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var items;
+      try { items = parseKML(String(reader.result)); }
+      catch(err){ document.getElementById('hint').textContent = 'Could not read that file'; return; }
+      if (!items.length){
+        document.getElementById('hint').textContent = 'No points, lines or areas in that file';
+        return;
+      }
+      items.forEach(function(it){ addFeature(it.type, it.coords, it.name, it.label); });
+      var fileNote = parseFileNote(String(reader.result));
+      if (fileNote){
+        document.getElementById('fileNote').value = fileNote;
+        noteOpen = false;
+        syncNote();
+        renderList();          // the note is part of the file, so it belongs in the list
+      }
+      document.getElementById('hint').textContent =
+        'Opened ' + items.length + (items.length === 1 ? ' item' : ' items') + ' from ' + file.name;
+    };
+    reader.readAsText(file);
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function coords(list, close){
+    var pts = list.map(function(p){ return p[1].toFixed(6) + ',' + p[0].toFixed(6) + ',0'; });
+    if (close && pts.length && pts[0] !== pts[pts.length - 1]){ pts.push(pts[0]); }
+    return pts.join(' ');
+  }
+  function buildKML(list, docName, docNote){
+    var out = [];
+    out.push('<?xml version="1.0" encoding="UTF-8"?>');
+    out.push('<kml xmlns="http://www.opengis.net/kml/2.2"><Document>');
+    out.push('<name>' + esc(docName || 'Mapunity Draw') + '</name>');
+    if (docNote) out.push('<description>' + esc(docNote) + '</description>');
+    out.push('<Style id="pt"><IconStyle><scale>1.1</scale><Icon>' +
+             '<href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>');
+    out.push('<Style id="ln"><LineStyle><color>ffb06f2f</color><width>3</width></LineStyle></Style>');
+    out.push('<Style id="pg"><LineStyle><color>ff327d2f</color><width>2</width></LineStyle>' +
+             '<PolyStyle><color>4d327d2f</color></PolyStyle></Style>');
+    list.forEach(function(f){
+      out.push('<Placemark>');
+      out.push('<name>' + esc(f.name) + '</name>');
+      if (f.label) out.push('<description>' + esc(f.label) + '</description>');
+      if (f.type === 'point'){
+        out.push('<styleUrl>#pt</styleUrl>');
+        out.push('<Point><coordinates>' + coords(f.coords, false) + '</coordinates></Point>');
+      } else if (f.type === 'line'){
+        out.push('<styleUrl>#ln</styleUrl>');
+        out.push('<LineString><tessellate>1</tessellate><coordinates>' + coords(f.coords, false) + '</coordinates></LineString>');
+      } else {
+        out.push('<styleUrl>#pg</styleUrl>');
+        out.push('<Polygon><outerBoundaryIs><LinearRing><coordinates>' + coords(f.coords, true) +
+                 '</coordinates></LinearRing></outerBoundaryIs></Polygon>');
+      }
+      out.push('</Placemark>');
+    });
+    out.push('</Document></kml>');
+    return out.join('\n');
+  }
+
+  function hint(msg){
+    var h = document.getElementById('hint');
+    if (h){ h.textContent = msg; }
+  }
+
+  function download(){
+    var note = (document.getElementById('fileNote') || {}).value || '';
+    note = note.trim();
+    /* a KML is a drawing; the note travels with it but does not make one */
+    if (!features.length){ hint('Nothing to download yet: draw a point, line or area first'); return; }
+    var kml = buildKML(features, 'Mapunity Draw', note);
+    var d = new Date();
+    var stamp = d.getFullYear() + ('0' + (d.getMonth()+1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    var name = 'mapunity-draw-' + stamp + '.kml';
+    var a = document.createElement('a');
+    a.download = name;
+    a.rel = 'noopener';
+    a.style.position = 'fixed';
+    a.style.left = '-9999px';
+    var blobUrl = null;
+    try {
+      blobUrl = URL.createObjectURL(new Blob([kml], { type:'application/vnd.google-earth.kml+xml' }));
+      a.href = blobUrl;
+    } catch(e){
+      /* some embedded browsers refuse blobs; a data URI gets the file out anyway */
+      a.href = 'data:application/vnd.google-earth.kml+xml;charset=utf-8,' + encodeURIComponent(kml);
+    }
+    document.body.appendChild(a);
+    a.click();
+    /* leave the link in place while the browser reads it, then tidy up */
+    setTimeout(function(){
+      a.remove();
+      if (blobUrl){ URL.revokeObjectURL(blobUrl); }
+    }, 10000);
+    hint('Saved ' + name + ' with ' + features.length +
+         (features.length === 1 ? ' item' : ' items') + (note ? ' and the note' : ''));
+  }
+
+  var noteOpen = false;
+  function noteValue(){ var e = document.getElementById('fileNote'); return e ? e.value.trim() : ''; }
+  function syncNote(){
+    var has = noteValue().length > 0;
+    document.getElementById('fileNoteWrap').hidden = !noteOpen;
+    /* the button says what pressing it will do: finish the note, reopen one that
+       is already there, or start one */
+    var b = document.getElementById('noteBtn');
+    if (b){
+      b.textContent = noteOpen ? 'Done' : (has ? 'Edit note' : 'Add a note');
+      b.classList.toggle('done', noteOpen);
+    }
+  }
+
+  function save(){
+    try { localStorage.setItem(STORE, JSON.stringify({ v:1, seq:seq, features:features,
+      note:(document.getElementById('fileNote') || {}).value || '' })); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE); if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || !d.features) return;
+      seq = d.seq || d.features.length;
+      features = d.features.map(function(f){ if (f.note && !f.label){ f.label = f.note; } delete f.note; return f; });
+      if (d.note){ document.getElementById('fileNote').value = d.note; noteOpen = false; }
+      if (map){ features.forEach(drawFeature); }
+    } catch(e){}
+  }
+
+  function clearAll(){
+    features.forEach(function(f){ if (layers[f.id] && map){ map.removeLayer(layers[f.id]); } });
+    features = []; layers = {}; cancelDraft();
+    /* starting again means the whole file goes, and the note belongs to the file */
+    var fn = document.getElementById('fileNote');
+    if (fn){ fn.value = ''; }
+    noteOpen = false;
+    hint('Start fresh or upload KML to edit');
+    renderList(); syncNote(); save();
+  }
+
+  document.getElementById('t-point').addEventListener('click', function(){ setTool(tool === 'point' ? null : 'point'); });
+  document.getElementById('t-line').addEventListener('click', function(){ setTool(tool === 'line' ? null : 'line'); });
+  document.getElementById('t-poly').addEventListener('click', function(){ setTool(tool === 'polygon' ? null : 'polygon'); });
+  document.getElementById('t-finish').addEventListener('click', finish);
+  /* A native confirm is suppressed in some browsers, and a suppressed dialog
+     returns false, so the button did nothing at all. Arming it here does the same
+     job without depending on the browser to draw a box. */
+  var resetArmed = false, resetTimer = null;
+  function disarmReset(){
+    resetArmed = false;
+    clearTimeout(resetTimer);
+    var b = document.getElementById('clear-soft');
+    if (b){ b.textContent = 'Reset'; b.classList.remove('armed'); b.removeAttribute('title'); }
+  }
+  document.getElementById('clear-soft').addEventListener('click', function(){
+    if (!resetArmed){
+      resetArmed = true;
+      this.textContent = 'Sure?';
+      this.classList.add('armed');
+      this.title = 'Click again to clear every point, line and area, and the note for the file';
+      resetTimer = setTimeout(disarmReset, 4000);
+      return;
+    }
+    disarmReset();
+    clearAll();
+  });
+  document.getElementById('t-open').addEventListener('click', function(){
+    document.getElementById('kmlFile').click();
+  });
+  document.getElementById('kmlFile').addEventListener('change', function(){
+    if (this.files && this.files[0]){ openKML(this.files[0]); }
+    this.value = '';           // so the same file can be opened again
+  });
+  function openNote(){
+    noteOpen = true;
+    syncNote(); renderList();
+    var fn = document.getElementById('fileNote');
+    if (fn){ fn.focus(); try{ fn.setSelectionRange(fn.value.length, fn.value.length); }catch(e){} }
+  }
+  function setNote(v){
+    var fn = document.getElementById('fileNote');
+    if (fn){ fn.value = v; }
+    noteOpen = false;
+    syncNote(); renderList(); save();
+  }
+  document.getElementById('noteBtn').addEventListener('click', function(){
+    if (noteOpen){ noteOpen = false; syncNote(); renderList(); }
+    else { openNote(); }
+  });
+  document.getElementById('fileNote').addEventListener('input', function(){ save(); syncNote(); syncChrome(); });
+  document.getElementById('fileNote').addEventListener('blur', function(){
+    if (!noteValue()){ noteOpen = false; syncNote(); }
+  });
+  document.getElementById('fileNote').addEventListener('change', save);
+  document.getElementById('export').addEventListener('click', download);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ cancelDraft(); setTool(null); }
+    if (e.key === 'Enter' && draftPts.length > 1){ finish(); }
+  });
+
+  initMap();
+  load();
+  renderList();
+  syncNote();
+  setTool(null);
+
+  window.Draw = {
+    buildKML: buildKML,
+    parseKML: parseKML,
+    addFeature: addFeature,
+    clearAll: clearAll,
+    features: function(){ return features; },
+    setTool: setTool,
+    finish: finish
+  };
+})();
+</script>
+</body>
+</html>
