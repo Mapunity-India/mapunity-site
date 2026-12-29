@@ -12,8 +12,8 @@ Read this first in a new session. It is the only memory this line of work has �
 
 | file | size | what it is |
 |---|---|---|
-| `index.html` | 56 KB | The front page: what Mapunity is, and the four tools |
-| `draw.html` | 37 KB | **Draw** — put points, lines and areas on a map, take them away as KML |
+| `index.html` | 55 KB | The front page: what Mapunity is, and the four tools |
+| `draw.html` | 36 KB | **Draw** — put points, lines and areas on a map, take them away as KML |
 | `twomaps.html` | 14 KB | **Two Maps** — two places at one scale, side by side |
 
 **The front page lists four tools; two of them are not in this archive.**
@@ -90,6 +90,12 @@ The relative links imply the arrangement: `index.html`, `draw.html` and `twomaps
 sit at the **site root**, with the other two tools on their own subdomains. There is no
 build, so publishing is copying the files. Do not add a folder level — `draw.html` is
 linked as `draw.html`, not as `tools/draw.html`.
+
+Deployed on **Netlify** at `mapunity.in`. `_redirects` at the root gives the tools clean
+URLs — `mapunity.in/draw` and `mapunity.in/twomaps` — and serves them on
+`draw.mapunity.com` / `twomaps.mapunity.com` as well. Those subdomains are registered on
+the Netlify site even though `mapunity.com` itself is hosted elsewhere; they exist as
+`CNAME` records to the Netlify site in `mapunity.com`'s DNS.
 
 ## Releasing, and why there was no history
 
