@@ -1,0 +1,9 @@
+# Pretty paths on the main domain (rewrites keep the clean URL)
+/draw        /draw.html      200
+/draw/*      /draw.html      200
+/twomaps     /twomaps.html   200
+/twomaps/*   /twomaps.html   200
+
+# Subdomains serve the same pages (rewrites keep the subdomain in the URL)
+https://draw.mapunity.com/*     /draw.html      200!
+https://twomaps.mapunity.com/*  /twomaps.html   200!
