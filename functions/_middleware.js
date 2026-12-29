@@ -1,11 +1,6 @@
 const SUBDOMAIN_PAGES = {
-  'draw.mapunity.com': '/draw.html',
-  'twomaps.mapunity.com': '/twomaps.html',
-};
-
-const PRETTY_PATHS = {
-  '/draw': '/draw.html',
-  '/twomaps': '/twomaps.html',
+  'draw.mapunity.com': '/draw',
+  'twomaps.mapunity.com': '/twomaps',
 };
 
 export async function onRequest(context) {
@@ -13,11 +8,12 @@ export async function onRequest(context) {
 
   const page =
     SUBDOMAIN_PAGES[url.hostname] ??
-    PRETTY_PATHS[url.pathname] ??
-    (url.pathname.startsWith('/draw/') ? '/draw.html'
-      : url.pathname.startsWith('/twomaps/') ? '/twomaps.html'
+    (url.pathname === '/draw' || url.pathname.startsWith('/draw/') ? '/draw'
+      : url.pathname === '/twomaps' || url.pathname.startsWith('/twomaps/') ? '/twomaps'
       : null);
 
+  // Rewrite targets are extensionless on purpose: Pages redirects
+  // /foo.html back to /foo, so fetching the .html path loops forever.
   if (page) return context.env.ASSETS.fetch(new URL(page, url));
   return context.next();
 }

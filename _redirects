@@ -1,9 +1,10 @@
-# Pretty paths on the main domain (rewrites keep the clean URL)
-/draw        /draw.html      200
-/draw/*      /draw.html      200
-/twomaps     /twomaps.html   200
-/twomaps/*   /twomaps.html   200
+# Pages serves draw.html at /draw natively (clean URLs), so only the
+# wildcard subpaths need rewrites. Targets must stay extensionless —
+# rewriting to /draw.html loops because Pages redirects .html -> /draw.
+/draw/*      /draw      200
+/twomaps/*   /twomaps   200
 
-# Subdomains serve the same pages (rewrites keep the subdomain in the URL)
+# Subdomain rewrites (Netlify-only syntax, ignored by Cloudflare; on
+# Pages these are handled by functions/_middleware.js instead).
 https://draw.mapunity.com/*     /draw.html      200!
 https://twomaps.mapunity.com/*  /twomaps.html   200!
