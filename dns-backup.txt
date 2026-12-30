@@ -1,0 +1,124 @@
+]633;E;for t in A AAAA CNAME MX TXT SRV;7c318947-6e67-402b-bfa1-295144bb18e6]633;C=== A ===
+mapunity.in.		38400	IN	A	75.2.60.5
+=== AAAA ===
+=== CNAME ===
+=== MX ===
+mapunity.in.		14400	IN	MX	10 aspmx2.googlemail.com.
+mapunity.in.		14400	IN	MX	10 aspmx4.googlemail.com.
+mapunity.in.		14400	IN	MX	5 alt1.aspmx.l.google.com.
+mapunity.in.		14400	IN	MX	5 alt2.aspmx.l.google.com.
+mapunity.in.		14400	IN	MX	30 aspmx3.googlemail.com.
+mapunity.in.		14400	IN	MX	30 aspmx5.googlemail.com.
+mapunity.in.		14400	IN	MX	1 aspmx.l.google.com.
+=== TXT ===
+=== SRV ===
+
+=== A (subdomains, transcribed from BigRock panel screenshots, 30 Dec 2026) ===
+cgis	206.222.24.131
+ecoinfo	206.222.24.131
+maps	206.222.24.131
+volunteer	206.222.24.131
+tiles0	209.190.27.27
+tiles1	209.190.27.27
+tiles2	209.190.27.27
+tiles3	209.190.27.27
+tiles4	209.190.27.27
+tiles5	209.190.27.27
+tiles6	209.190.27.27
+stats	188.40.51.84
+stats	52.72.5.184
+tlsstats	174.129.211.121
+apis	174.129.211.121
+test	94.130.57.114
+*	134.209.10.210
+h2stats	188.40.142.14
+whereareyou	94.130.57.114
+pf	209.20.75.213
+oh	128.199.27.219
+tw	209.20.75.213
+aquifer	134.209.10.210
+ilibrary	94.130.57.114
+bus-pis	188.40.142.14
+wheelprint	188.40.142.14
+mapid	134.209.10.210
+smart-ecity	138.68.40.160
+usn	209.20.75.213
+ashwath-katte	209.20.75.213
+blr-weather	188.40.142.14
+maplib	209.20.75.213
+cea-config	209.20.75.213
+morebusesplease	134.209.10.210
+mapissues	134.209.10.210
+amazon-stats	174.129.211.121
+v1	209.20.75.213
+citymanager	188.40.142.14
+*.citymanager	188.40.142.14
+smart-townships	188.40.142.14
+buscloud	209.20.75.213
+cim	188.40.142.14
+townships	188.40.142.14
+bus-cloud	188.40.142.14
+tiles11	188.40.51.84
+tiles12	188.40.51.84
+tiles13	188.40.51.84
+tiles14	188.40.51.84
+tiles15	188.40.51.84
+tourism	134.209.10.210
+cropmarket	138.68.40.160
+kar2008ac	209.20.75.213
+thealth	209.20.75.213
+sverigesmartstad	138.68.40.160
+claims	209.20.75.213
+cropography	134.209.10.210
+dm	209.20.75.213
+geocoder	209.20.75.213
+projects	94.130.57.114
+*.projects	94.130.57.114
+gridcluster	94.130.57.114
+energyhub	209.20.75.213
+*.energyhub	209.20.75.213
+staging.mapissues	94.130.57.114
+*.staging.mapissues	94.130.57.114
+staging.morebusesplease	94.130.57.114
+mtrac-beta	94.130.57.114
+mtrac	134.209.10.210
+staging.mapid	94.130.57.114
+staging.mpoll	94.130.57.114
+staging.mshout	94.130.57.114
+staging.mroute	94.130.57.114
+mpoll	134.209.10.210
+cbalance	94.130.57.114
+bioman	134.209.10.210
+kerala.district	94.130.57.114
+staging.cropography	94.130.57.114
+trails	134.209.10.210
+staging.trails	94.130.57.114
+staging.bioman	94.130.57.114
+mroute	134.209.10.210
+mshout	134.209.10.210
+builtform	94.130.57.114
+praja	88.99.174.154
+pr	104.236.139.138
+osrm	88.99.174.154
+districtts.karnataka	94.130.57.114
+nh	94.130.57.114
+cycletowork	157.245.101.5
+time	94.130.57.114
+manjari	134.209.10.210
+bangalore.manjari	10.10.10.10
+*.manjari	20.20.20.20
+staging.discussions	94.130.57.114
+shockbeda	94.130.57.114
+staging.shockbeda	94.130.57.114
+tntc	94.130.57.114
+ssltest	94.130.57.114
+@	75.2.60.5
+
+=== CNAME (from cname.png screenshot, 30 Dec 2026) ===
+googleffffffffc869a2e5	google.com.
+mail	ghs.google.com.
+calendar	ghs.google.com.
+docs	ghs.google.com.
+www	mapunity-in.netlify.app.
+draw	mapunity-in.netlify.app.
+twomaps	mapunity-in.netlify.app.

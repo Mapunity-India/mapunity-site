@@ -16,7 +16,7 @@ Read this first in a new session. It is the only memory this line of work has �
 | `draw.html` | 36 KB | **Draw** — put points, lines and areas on a map, take them away as KML |
 | `twomaps.html` | 14 KB | **Two Maps** — two places at one scale, side by side |
 
-**The front page lists four tools; two of them are not in this archive.**
+**The front page lists four tools; two of them are not in this archive.**T
 
 - **Mapunity Groups** → `https://mapunitygroups.com`, its own site.
 - **Resilience** → `https://resilience.mapunity.com`, a separate project with its own
@@ -91,11 +91,15 @@ sit at the **site root**, with the other two tools on their own subdomains. Ther
 build, so publishing is copying the files. Do not add a folder level — `draw.html` is
 linked as `draw.html`, not as `tools/draw.html`.
 
-Deployed on **Netlify** at `mapunity.in`. `_redirects` at the root gives the tools clean
-URLs — `mapunity.in/draw` and `mapunity.in/twomaps` — and serves them on
-`draw.mapunity.com` / `twomaps.mapunity.com` as well. Those subdomains are registered on
-the Netlify site even though `mapunity.com` itself is hosted elsewhere; they exist as
-`CNAME` records to the Netlify site in `mapunity.com`'s DNS.
+Deployed on **Cloudflare Pages** at `mapunity.in` (migrated from Netlify, 30 December
+2026). Pages serves `draw.html` and `twomaps.html` at clean URLs natively —
+`mapunity.in/draw` and `mapunity.in/twomaps` — with `_redirects` covering only the
+wildcard subpaths. `functions/_middleware.js` serves `draw.mapunity.com` and
+`twomaps.mapunity.com`, which remain `CNAME` records to `mapunity-site.pages.dev` in
+`mapunity.com`'s DNS (hosted elsewhere). `mapunity.in`'s DNS is now a Cloudflare zone:
+the domain is still registered at BigRock, but all records are managed in Cloudflare.
+Do not fetch `/draw.html`-style paths in the middleware — Pages redirects `.html` URLs
+to their clean form, which loops.
 
 ## Releasing, and why there was no history
 

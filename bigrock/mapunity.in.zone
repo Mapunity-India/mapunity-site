@@ -1,0 +1,123 @@
+;; BIND zone file for mapunity.in — for import into Cloudflare DNS
+;; Reconstructed from BigRock panel (30 Dec 2026): 99 A, 7 CNAME, 7 MX
+$ORIGIN mapunity.in.
+$TTL 3600
+
+;; ---- A records (99) ----
+@	IN	A	75.2.60.5
+*	IN	A	134.209.10.210
+cgis	IN	A	206.222.24.131
+ecoinfo	IN	A	206.222.24.131
+maps	IN	A	206.222.24.131
+volunteer	IN	A	206.222.24.131
+tiles0	IN	A	209.190.27.27
+tiles1	IN	A	209.190.27.27
+tiles2	IN	A	209.190.27.27
+tiles3	IN	A	209.190.27.27
+tiles4	IN	A	209.190.27.27
+tiles5	IN	A	209.190.27.27
+tiles6	IN	A	209.190.27.27
+stats	IN	A	188.40.51.84
+stats	IN	A	52.72.5.184
+tlsstats	IN	A	174.129.211.121
+apis	IN	A	174.129.211.121
+test	IN	A	94.130.57.114
+h2stats	IN	A	188.40.142.14
+whereareyou	IN	A	94.130.57.114
+pf	IN	A	209.20.75.213
+oh	IN	A	128.199.27.219
+tw	IN	A	209.20.75.213
+aquifer	IN	A	134.209.10.210
+ilibrary	IN	A	94.130.57.114
+bus-pis	IN	A	188.40.142.14
+wheelprint	IN	A	188.40.142.14
+mapid	IN	A	134.209.10.210
+smart-ecity	IN	A	138.68.40.160
+usn	IN	A	209.20.75.213
+ashwath-katte	IN	A	209.20.75.213
+blr-weather	IN	A	188.40.142.14
+maplib	IN	A	209.20.75.213
+cea-config	IN	A	209.20.75.213
+morebusesplease	IN	A	134.209.10.210
+mapissues	IN	A	134.209.10.210
+amazon-stats	IN	A	174.129.211.121
+v1	IN	A	209.20.75.213
+citymanager	IN	A	188.40.142.14
+*.citymanager	IN	A	188.40.142.14
+smart-townships	IN	A	188.40.142.14
+buscloud	IN	A	209.20.75.213
+cim	IN	A	188.40.142.14
+townships	IN	A	188.40.142.14
+bus-cloud	IN	A	188.40.142.14
+tiles11	IN	A	188.40.51.84
+tiles12	IN	A	188.40.51.84
+tiles13	IN	A	188.40.51.84
+tiles14	IN	A	188.40.51.84
+tiles15	IN	A	188.40.51.84
+tourism	IN	A	134.209.10.210
+cropmarket	IN	A	138.68.40.160
+kar2008ac	IN	A	209.20.75.213
+thealth	IN	A	209.20.75.213
+sverigesmartstad	IN	A	138.68.40.160
+claims	IN	A	209.20.75.213
+cropography	IN	A	134.209.10.210
+dm	IN	A	209.20.75.213
+geocoder	IN	A	209.20.75.213
+projects	IN	A	94.130.57.114
+*.projects	IN	A	94.130.57.114
+gridcluster	IN	A	94.130.57.114
+energyhub	IN	A	209.20.75.213
+*.energyhub	IN	A	209.20.75.213
+staging.mapissues	IN	A	94.130.57.114
+*.staging.mapissues	IN	A	94.130.57.114
+staging.morebusesplease	IN	A	94.130.57.114
+mtrac-beta	IN	A	94.130.57.114
+mtrac	IN	A	134.209.10.210
+staging.mapid	IN	A	94.130.57.114
+staging.mpoll	IN	A	94.130.57.114
+staging.mshout	IN	A	94.130.57.114
+staging.mroute	IN	A	94.130.57.114
+mpoll	IN	A	134.209.10.210
+cbalance	IN	A	94.130.57.114
+bioman	IN	A	134.209.10.210
+kerala.district	IN	A	94.130.57.114
+staging.cropography	IN	A	94.130.57.114
+trails	IN	A	134.209.10.210
+staging.trails	IN	A	94.130.57.114
+staging.bioman	IN	A	94.130.57.114
+mroute	IN	A	134.209.10.210
+mshout	IN	A	134.209.10.210
+builtform	IN	A	94.130.57.114
+praja	IN	A	88.99.174.154
+pr	IN	A	104.236.139.138
+osrm	IN	A	88.99.174.154
+districtts.karnataka	IN	A	94.130.57.114
+nh	IN	A	94.130.57.114
+cycletowork	IN	A	157.245.101.5
+time	IN	A	94.130.57.114
+manjari	IN	A	134.209.10.210
+bangalore.manjari	IN	A	10.10.10.10
+*.manjari	IN	A	20.20.20.20
+staging.discussions	IN	A	94.130.57.114
+shockbeda	IN	A	94.130.57.114
+staging.shockbeda	IN	A	94.130.57.114
+tntc	IN	A	94.130.57.114
+ssltest	IN	A	94.130.57.114
+
+;; ---- CNAME records (7) ----
+googleffffffffc869a2e5	IN	CNAME	google.com.
+mail	IN	CNAME	ghs.google.com.
+calendar	IN	CNAME	ghs.google.com.
+docs	IN	CNAME	ghs.google.com.
+www	IN	CNAME	mapunity-in.netlify.app.
+draw	IN	CNAME	mapunity-in.netlify.app.
+twomaps	IN	CNAME	mapunity-in.netlify.app.
+
+;; ---- MX records (7) ----
+@	IN	MX	1 aspmx.l.google.com.
+@	IN	MX	5 alt1.aspmx.l.google.com.
+@	IN	MX	5 alt2.aspmx.l.google.com.
+@	IN	MX	10 aspmx2.googlemail.com.
+@	IN	MX	10 aspmx4.googlemail.com.
+@	IN	MX	30 aspmx3.googlemail.com.
+@	IN	MX	30 aspmx5.googlemail.com.
